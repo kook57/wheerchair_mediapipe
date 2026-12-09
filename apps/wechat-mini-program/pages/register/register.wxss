@@ -1,0 +1,159 @@
+/* pages/register/register.wxss */
+.register-container {
+  padding: 30rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #0078D7;
+  margin-bottom: 15rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.error-message {
+  background-color: #fff5f5;
+  color: #fa5151;
+  padding: 15rpx 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 30rpx;
+  font-size: 28rpx;
+}
+
+.register-form {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.required {
+  color: #fa5151;
+}
+
+.form-input {
+  background-color: #f8f8f8;
+  border-radius: 10rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+  padding: 0 20rpx;
+  font-size: 30rpx;
+}
+
+.form-tips {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.form-tips.error {
+  color: #fa5151;
+}
+
+.avatar-container {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.avatar-preview {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  margin-right: 30rpx;
+  background-color: #f0f0f0;
+  border: 2rpx solid #e0e0e0;
+  overflow: hidden;
+}
+
+.upload-btn {
+  height: 70rpx;
+  line-height: 70rpx;
+  font-size: 28rpx;
+  padding: 0 30rpx;
+  background-color: #f0f7ff;
+  color: #0078D7;
+  border-radius: 10rpx;
+}
+
+.verify-code {
+  position: relative;
+}
+
+.verify-btn {
+  position: absolute;
+  right: 0;
+  top: 45rpx;
+  font-size: 26rpx;
+  padding: 0 20rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 0 10rpx 10rpx 0;
+  background-color: #0078D7;
+  color: #fff;
+  min-width: 180rpx;
+  text-align: center;
+}
+
+.verify-btn[disabled] {
+  background-color: #81b9e9;
+  color: #fff;
+}
+
+.agreement {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.agreement checkbox {
+  margin-right: 10rpx;
+  transform: scale(0.7);
+}
+
+.link {
+  color: #0078D7;
+}
+
+.register-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  background-color: #0078D7;
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 10rpx;
+  margin-bottom: 30rpx;
+}
+
+.register-btn[disabled] {
+  background-color: #81b9e9;
+  color: #fff;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+}

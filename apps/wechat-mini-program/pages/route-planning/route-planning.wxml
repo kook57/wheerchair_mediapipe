@@ -1,0 +1,8 @@
+<!--pages/route-planning/route-planning.wxml-->
+<view class="page-container">
+  <!-- 这里显示过渡页面，但后台会自动跳转到route页面 -->
+  <view class="loading-text">
+    <image class="loading-icon" src="/images/locate.png"></image>
+    <text>正在加载路线规划...</text>
+  </view>
+</view>

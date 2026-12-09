@@ -1,0 +1,137 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card" bindtap="handleProfileTap">
+    <view class="user-avatar" catchtap="{{isLoggedIn ? 'handleAvatarTap' : 'handleLoginTap'}}">
+      <image wx:if="{{isLoggedIn}}" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">
+        <image src="/images/default-avatar.png" mode="aspectFit"></image>
+      </view>
+
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.nickname || '未登录'}}</view>
+      <view class="user-status">
+        <text wx:if="{{isLoggedIn}}">{{userInfo.phone || '欢迎登录'}}</text>
+        <text wx:else class="login-text">点击登录</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 以下内容仅在登录状态下显示 -->
+  <block wx:if="{{isLoggedIn}}">
+    <!-- 设备信息卡片 -->
+    <view class="section-card">
+      <view class="section-header">
+        <text class="section-title">设备信息</text>
+      </view>
+      <view class="device-info">
+        <view class="info-row">
+          <view class="info-label">设备ID</view>
+          <view class="info-value">{{deviceInfo.deviceId || '未绑定'}}</view>
+        </view>
+        <view class="info-row">
+          <view class="info-label">设备名称</view>
+          <view class="info-value">{{deviceInfo.deviceName || '未绑定设备'}}</view>
+        </view>
+        <view class="info-row">
+          <view class="info-label">绑定时间</view>
+          <view class="info-value">{{deviceInfo.bindTime || '-'}}</view>
+        </view>
+        <view class="info-row">
+          <view class="info-label">连接状态</view>
+          <view class="info-value status {{deviceInfo.status === '已连接' ? 'connected' : 'disconnected'}}">{{deviceInfo.status || '未连接'}}</view>
+        </view>
+      </view>
+      <view class="device-actions">
+        <button class="action-btn primary" disabled>轮椅连接已关闭</button>
+        <button class="action-btn secondary" bindtap="showUnbindConfirm" wx:if="{{false}}">解绑设备</button>
+      </view>
+    </view>
+
+    <!-- 系统设置卡片 -->
+    <view class="section-card">
+      <view class="section-header">
+        <text class="section-title">系统设置</text>
+      </view>
+      <view class="settings-list">
+        <block wx:for="{{systemSettings}}" wx:key="id">
+          <view class="setting-item">
+            <view class="setting-name">{{item.name}}</view>
+            <switch checked="{{item.value}}" bindchange="toggleSetting" data-index="{{index}}" color="#0078D7" class="setting-switch"></switch>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 其他功能卡片 -->
+    <view class="section-card">
+      <view class="section-header">
+        <text class="section-title">其他功能</text>
+      </view>
+      <view class="function-list">
+        <view class="function-item" bindtap="navigateToAbout">
+          <view class="function-name">关于我们</view>
+
+        </view>
+        <view class="function-item" bindtap="navigateToFeedback">
+          <view class="function-name">意见反馈</view>
+
+        </view>
+        <view class="function-item" bindtap="clearCache">
+          <view class="function-name">清除缓存</view>
+
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录按钮 -->
+    <view class="logout-section">
+      <button class="logout-btn" bindtap="showLogoutConfirm">退出登录</button>
+    </view>
+  </block>
+
+  <!-- 未登录状态下的提示 -->
+  <view class="not-logged-tip" wx:if="{{!isLoggedIn}}">
+    <view class="tip-icon">
+      <image src="/images/default-avatar.png" mode="aspectFit"></image>
+    </view>
+    <view class="tip-text">请登录后查看更多设置</view>
+    <button class="login-btn" bindtap="handleProfileTap">前往登录</button>
+  </view>
+
+  <!-- 退出登录确认弹窗 -->
+  <view class="modal" wx:if="{{showLogoutModal}}">
+    <view class="modal-mask" bindtap="closeLogoutModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">退出登录</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-message">确定要退出当前账号吗？</text>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeLogoutModal">取消</button>
+        <button class="modal-btn confirm" bindtap="logout">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 解绑设备确认弹窗 -->
+  <view class="modal" wx:if="{{showUnbindModal}}">
+    <view class="modal-mask" bindtap="closeUnbindModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">解绑设备</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-message">确定要解绑当前设备吗？解绑后将无法接收设备数据。</text>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeUnbindModal">取消</button>
+        <button class="modal-btn confirm" bindtap="unbindDevice">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

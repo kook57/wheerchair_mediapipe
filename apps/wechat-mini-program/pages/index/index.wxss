@@ -1,0 +1,410 @@
+/**index.wxss**/
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 轮椅状态卡片 */
+.status-card {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.status-card.normal {
+  border-left: 8rpx solid #0078D7;
+}
+
+.status-card.warning {
+  border-left: 8rpx solid #FF9500;
+}
+
+.status-card.error {
+  border-left: 8rpx solid #FF3B30;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.status-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.status-tag {
+  font-size: 26rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  background-color: #E9E9EB;
+}
+
+.status-tag.normal {
+  background-color: rgba(0, 120, 215, 0.2);
+  color: #0078D7;
+}
+
+.status-tag.warning {
+  background-color: rgba(255, 149, 0, 0.2);
+  color: #FF9500;
+}
+
+.status-tag.error {
+  background-color: rgba(255, 59, 48, 0.2);
+  color: #FF3B30;
+}
+
+.refresh-button {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.refresh-button image {
+  width: 100%;
+  height: 100%;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 30rpx;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #F2F2F7;
+  border-radius: 16rpx;
+}
+
+.status-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  margin-bottom: 6rpx;
+}
+
+.status-label {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+.status-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+/* 电池警告 */
+.alert-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  border-left: 8rpx solid #FF3B30;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.alert-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FF3B30;
+}
+
+.alert-message {
+  font-size: 26rpx;
+  color: #636366;
+  margin-top: 6rpx;
+}
+
+.alert-close {
+  font-size: 36rpx;
+  color: #8E8E93;
+  padding: 10rpx;
+}
+
+/* 快捷功能 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 40rpx 0 20rpx;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.action-item:active {
+  transform: scale(0.95);
+  background-color: #F8F8F8;
+}
+
+.action-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-placeholder {
+  font-size: 40rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-item text {
+  font-size: 26rpx;
+  text-align: center;
+  color: #1C1C1E;
+}
+
+/* 天气卡片 */
+.weather-card {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 0;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+/* 顶部模块 */
+.header-modular {
+  height: 320rpx;
+  background-color: #64C8FA;
+  background: linear-gradient(to bottom, #DCEAFC, #C1CFDF);
+  position: relative;
+  padding: 30rpx;
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.location-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.bg-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.tmp {
+  font-size: 120rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.icon-weather {
+  width: 120rpx;
+  height: 120rpx;
+  margin-left: 20rpx;
+}
+
+.tips-wrap {
+  margin-top: 30rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tips {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 30rpx;
+  margin-bottom: 10rpx;
+}
+
+/* 卡片模块 */
+.card-modular {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+/* 天气预警 */
+.weather-alert {
+  padding: 30rpx;
+  background-color: rgba(255, 149, 0, 0.1);
+  border-top: 1rpx solid #eee;
+}
+
+.alert-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FF9500;
+  margin-bottom: 10rpx;
+}
+
+.alert-content {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.card-wrap {
+  display: flex;
+  overflow-x: auto;
+  padding-bottom: 10rpx;
+}
+
+/* 隐藏滚动条 */
+.card-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+/* 小时预报项 */
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  min-width: 160rpx;
+}
+
+.hourly {
+  min-width: 140rpx;
+}
+
+.daily {
+  min-width: 180rpx;
+}
+
+.icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin: 10rpx 0;
+}
+
+.text-gray {
+  color: #999;
+  font-size: 24rpx;
+}
+
+.text-primary {
+  color: #333;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.mb-32 {
+  margin-bottom: 32rpx;
+}
+
+/* 最近活动 */
+.recent-activities {
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-state {
+  padding: 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  color: #8E8E93;
+}
+
+.activity-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F2F2F7;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-time {
+  width: 140rpx;
+  font-size: 24rpx;
+  color: #8E8E93;
+  margin-right: 20rpx;
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1C1C1E;
+  margin-bottom: 6rpx;
+}
+
+.activity-description {
+  font-size: 26rpx;
+  color: #636366;
+}

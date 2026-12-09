@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13243c">
+  <title>{{ '注册' if registering else '登录' }} · 轮椅助手</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body class="account-page">
+  <main class="account-card">
+    <div class="account-brand">
+      <span class="brand-mark" aria-hidden="true">♿︎</span>
+      <strong>轮椅助手</strong>
+    </div>
+    <h1>{{ '注册账号' if registering else '登录' }}</h1>
+    {% if error %}<p class="message" role="alert">{{ error }}</p>{% endif %}
+    <form class="account-form" method="post" action="{{ url_for('accounts.register' if registering else 'accounts.login') }}">
+      <input type="hidden" name="csrf_token" value="{{ account_csrf() }}">
+      <div class="account-field">
+        <label for="username">用户名</label>
+        <input id="username" name="username" value="{{ username }}" autocomplete="username"
+               maxlength="64" {% if registering %}minlength="4"{% endif %} required>
+      </div>
+      {% if registering %}
+      <div class="account-field">
+        <label for="nickname">昵称</label>
+        <input id="nickname" name="nickname" value="{{ nickname }}" autocomplete="nickname" maxlength="80" required>
+      </div>
+      {% endif %}
+      <div class="account-field">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" maxlength="72" required
+               {% if registering %}minlength="6" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+        {% if registering %}<p class="field-note">至少 6 位</p>{% endif %}
+      </div>
+      <button class="refresh-button account-submit" type="submit">{{ '注册并登录' if registering else '登录' }}</button>
+    </form>
+    <p class="account-switch">
+      {% if registering %}
+        已有账号？<a href="{{ url_for('accounts.login') }}">返回登录</a>
+      {% else %}
+        没有账号？<a href="{{ url_for('accounts.register') }}">注册账号</a>
+      {% endif %}
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,155 @@
+/* pages/shortcuts/emergency/emergency.wxss */
+
+.container {
+  padding: 30rpx;
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 10rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.contacts-list {
+  margin-bottom: 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item.selected {
+  background-color: rgba(255, 152, 0, 0.05);
+}
+
+.contact-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.contact-phone {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 6rpx;
+}
+
+.select-circle {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ddd;
+  position: relative;
+}
+
+.select-circle.active {
+  border-color: #FF9800;
+  background-color: #FF9800;
+}
+
+.select-circle.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.message-input {
+  background-color: #f5f7fa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.message-input textarea {
+  width: 100%;
+  height: 200rpx;
+  font-size: 28rpx;
+}
+
+.location-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.location-status {
+  display: flex;
+  flex-direction: column;
+  font-size: 28rpx;
+  color: #4CAF50;
+}
+
+.location-status.error {
+  color: #FF5252;
+}
+
+.location-accuracy {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.refresh-btn {
+  background-color: #f5f7fa;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.footer {
+  margin-top: 60rpx;
+  padding-bottom: 40rpx;
+}
+
+.send-btn {
+  background-color: #FF5252;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  padding: 20rpx 0;
+}
+
+.send-btn[disabled] {
+  background-color: #ccc;
+  color: #fff;
+}

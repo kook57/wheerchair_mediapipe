@@ -1,0 +1,113 @@
+<!--pages/edit-profile/edit-profile.wxml-->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">编辑个人资料</text>
+  </view>
+
+  <view class="avatar-section" bindtap="handleAvatarUpload">
+    <image class="avatar" src="{{tempAvatarUrl || userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="avatar-overlay">
+      <view class="avatar-edit-icon">
+        <view wx:if="{{isUploadingAvatar}}" class="avatar-loading"></view>
+        <view wx:else class="edit-icon"></view>
+      </view>
+    </view>
+    <view class="avatar-edit-text">{{isUploadingAvatar ? '上传中...' : '点击修改头像'}}</view>
+  </view>
+
+  <form bindsubmit="handleFormSubmit">
+    <view class="form-group">
+      <view class="form-item">
+        <text class="label required">昵称</text>
+        <input
+          class="input {{formError.nickname ? 'input-error' : ''}}"
+          name="nickname"
+          value="{{formData.nickname}}"
+          placeholder="请输入昵称"
+          bindinput="handleInputChange"
+          data-field="nickname"
+        />
+        <view class="error-message" wx:if="{{formError.nickname}}">{{formError.nickname}}</view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">手机号</text>
+        <input
+          class="input {{formError.phone ? 'input-error' : ''}}"
+          name="phone"
+          type="number"
+          value="{{formData.phone}}"
+          placeholder="请输入手机号"
+          bindinput="handleInputChange"
+          data-field="phone"
+        />
+        <view class="error-message" wx:if="{{formError.phone}}">{{formError.phone}}</view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">邮箱</text>
+        <input
+          class="input {{formError.email ? 'input-error' : ''}}"
+          name="email"
+          type="text"
+          value="{{formData.email}}"
+          placeholder="请输入邮箱"
+          bindinput="handleInputChange"
+          data-field="email"
+        />
+        <view class="error-message" wx:if="{{formError.email}}">{{formError.email}}</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-item">
+        <text class="label">性别</text>
+        <view class="picker-input" bindtap="showGenderPicker">
+          <text class="picker-value">{{formData.gender}}</text>
+          <image class="picker-arrow" src="/images/arrow-down.png" mode="aspectFit"></image>
+        </view>
+        <picker
+          mode="selector"
+          range="{{genderOptions}}"
+          value="{{genderOptions.indexOf(formData.gender)}}"
+          bindchange="selectGender"
+          hidden="{{!showGenderPicker}}"
+        ></picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">年龄</text>
+        <input
+          class="input"
+          name="age"
+          type="number"
+          value="{{formData.age}}"
+          placeholder="请输入年龄"
+          bindinput="handleInputChange"
+          data-field="age"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">住址</text>
+        <input
+          class="input"
+          name="address"
+          value="{{formData.address}}"
+          placeholder="请输入住址"
+          bindinput="handleInputChange"
+          data-field="address"
+        />
+      </view>
+    </view>
+
+    <view class="submit-section">
+      <button
+        form-type="submit"
+        class="submit-btn"
+        loading="{{isSubmitting}}"
+        disabled="{{isSubmitting}}"
+      >保存修改</button>
+    </view>
+  </form>
+</view>

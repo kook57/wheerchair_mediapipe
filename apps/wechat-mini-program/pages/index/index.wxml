@@ -1,0 +1,72 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 轮椅状态卡片 -->
+  <view class="status-card {{wheelchairStatus.statusClass}}">
+    <view class="status-header">
+      <view class="status-title">轮椅状态（模拟）</view>
+      <view class="status-tag {{wheelchairStatus.statusClass}}">{{wheelchairStatus.statusText}}</view>
+    </view>
+    <view class="status-grid">
+      <view class="status-item">
+        <view class="status-value">{{wheelchairStatus.battery}}%</view>
+        <view class="status-label">电池电量</view>
+      </view>
+      <view class="status-item">
+        <view class="status-value">{{wheelchairStatus.speed}} km/h</view>
+        <view class="status-label">当前速度</view>
+      </view>
+      <view class="status-item">
+        <view class="status-value">{{wheelchairStatus.distance}} km</view>
+        <view class="status-label">行驶里程</view>
+      </view>
+      <view class="status-item">
+        <view class="status-value">{{wheelchairStatus.estimatedRange}} km</view>
+        <view class="status-label">预计续航</view>
+      </view>
+    </view>
+    <view class="status-footer">
+      {{wheelchairStatus.updateTime}}
+    </view>
+  </view>
+
+  <!-- 天气信息 -->
+  <view class="section-title">天气信息</view>
+  <view class="weather-card">
+    <!-- 顶部模块 -->
+    <view class="header-modular">
+      <view class="location-info">
+        <view class="location-name">{{weather.location}}</view>
+      </view>
+      <view class="row" style="width: 100%;margin: auto;">
+        <view class="tmp" id="now_tmp">{{weather.temperature}}{{weather.temperature !== '--' ? '°' : ''}}</view>
+        <image class="icon-weather" id="now_icon" src="/images/weather.png"></image>
+      </view>
+      <view class="tips-wrap" id="now_wind">
+        <view class='tips'>风力：{{weather.wind_scale}}{{weather.wind_scale !== '--' ? ' 级' : ''}}</view>
+        <view class='tips'>湿度：{{weather.humidity}}{{weather.humidity !== '--' ? ' %' : ''}}</view>
+        <view class='tips'>气压：{{weather.pressure}}{{weather.pressure !== '--' ? ' hPa' : ''}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="section-title">快捷功能</view>
+  <view class="quick-actions">
+    <view class="action-item" bindtap="navigateTo" data-url="/pages/battery/battery">
+      <image class="action-icon" src="/images/battery.png" mode="aspectFit"></image>
+      <text>电池管理</text>
+    </view>
+    <view class="action-item" bindtap="navigateTo" data-url="/pages/weather/weather">
+      <image class="action-icon" src="/images/weather.png" mode="aspectFit"></image>
+      <text>天气详情</text>
+    </view>
+    <view class="action-item" bindtap="navigateTo" data-url="/pages/geofence/geofence">
+      <image class="action-icon" src="/images/fence.png" mode="aspectFit"></image>
+      <text>电子围栏</text>
+    </view>
+    <view class="action-item" bindtap="navigateTo" data-url="/pages/route/route">
+      <image class="action-icon" src="/images/route-active.png" mode="aspectFit"></image>
+      <text>路线规划</text>
+    </view>
+  </view>
+</view>

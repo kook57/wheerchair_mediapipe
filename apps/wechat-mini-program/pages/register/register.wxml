@@ -1,0 +1,57 @@
+<!--pages/register/register.wxml-->
+<view class="container register-container">
+  <view class="header">
+    <view class="title">用户注册</view>
+    <view class="subtitle">创建您的智能轮椅助手账号</view>
+  </view>
+
+  <!-- 错误信息显示 -->
+  <view class="error-message" wx:if="{{errorMsg}}">
+    <text>{{errorMsg}}</text>
+  </view>
+
+  <view class="register-form">
+    <view class="form-group">
+      <view class="form-label">用户名 <text class="required">*</text></view>
+      <input class="form-input" type="text" placeholder="请输入用户名" bindinput="inputUsername" value="{{username}}" />
+      <view class="form-tips error" wx:if="{{usernameError}}">{{usernameError}}</view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">昵称 <text class="required">*</text></view>
+      <input class="form-input" type="text" placeholder="请输入昵称" bindinput="inputNickname" value="{{nickname}}" />
+      <view class="form-tips error" wx:if="{{nicknameError}}">{{nicknameError}}</view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">密码 <text class="required">*</text></view>
+      <input class="form-input" password placeholder="请输入密码" bindinput="inputPassword" value="{{password}}" />
+      <view class="form-tips error" wx:if="{{passwordError}}">{{passwordError}}</view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">确认密码 <text class="required">*</text></view>
+      <input class="form-input" password placeholder="请再次输入密码" bindinput="inputConfirmPassword" value="{{confirmPassword}}" />
+      <view class="form-tips error" wx:if="{{confirmPasswordError}}">{{confirmPasswordError}}</view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">头像 <text class="required">*</text></view>
+      <view class="avatar-container">
+        <image class="avatar-preview" src="{{avatarUrl || ''}}" mode="aspectFill"></image>
+        <button class="upload-btn" bindtap="chooseAvatar">选择头像</button>
+      </view>
+    </view>
+
+    <view class="agreement">
+      <checkbox checked="{{agreed}}" bindtap="toggleAgreement"></checkbox>
+      <text>我已阅读并同意<text class="link" bindtap="showTerms">《用户协议》</text>和<text class="link" bindtap="showPrivacy">《隐私政策》</text></text>
+    </view>
+
+    <button class="register-btn" type="primary" bindtap="submitRegister" disabled="{{!agreed}}" loading="{{isRegistering}}">注册</button>
+
+    <view class="login-link">
+      已有账号？<text class="link" bindtap="navigateToLogin">立即登录</text>
+    </view>
+  </view>
+</view>

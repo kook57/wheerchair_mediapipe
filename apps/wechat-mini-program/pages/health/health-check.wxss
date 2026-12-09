@@ -1,0 +1,402 @@
+/**health-check.wxss**/
+.container {
+  padding: 30rpx;
+  background-color: #f6f6f6;
+  min-height: 100vh;
+}
+
+.header-card,
+.vital-signs-card,
+.activity-card,
+.posture-card,
+.fatigue-card,
+.tips-card {
+  margin-bottom: 30rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 头部卡片样式 */
+.header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-container {
+  margin-right: 20rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  background-color: #0078D7;
+  color: white;
+  font-size: 48rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.user-meta {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.monitoring-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.status-indicator {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-bottom: 10rpx;
+}
+
+.status-indicator.active {
+  background-color: #5cb85c;
+  box-shadow: 0 0 10rpx rgba(92, 184, 92, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.inactive {
+  background-color: #888;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(92, 184, 92, 0.7); }
+  70% { box-shadow: 0 0 0 10rpx rgba(92, 184, 92, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(92, 184, 92, 0); }
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+
+.monitoring-time {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 卡片通用头部 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.last-update {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 生命体征卡片 */
+.vital-signs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.vital-sign-item {
+  width: 48%;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.vital-sign-icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-rate-icon {
+  color: #ff5252;
+}
+
+.blood-pressure-icon {
+  color: #0078D7;
+}
+
+.temperature-icon {
+  color: #ff9800;
+}
+
+.oxygen-icon {
+  color: #4caf50;
+}
+
+.vital-sign-value {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.vital-sign-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 活动统计卡片 */
+.activity-stats {
+  display: flex;
+  justify-content: space-between;
+}
+
+.activity-item {
+  width: 33%;
+  text-align: center;
+}
+
+.activity-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.activity-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 姿势统计卡片 */
+.posture-chart {
+  margin-top: 30rpx;
+}
+
+.posture-bar {
+  height: 30rpx;
+  display: flex;
+  border-radius: 15rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.posture-normal {
+  background-color: #4caf50;
+  height: 100%;
+}
+
+.posture-slouching {
+  background-color: #ff9800;
+  height: 100%;
+}
+
+.posture-tilting {
+  background-color: #ff5252;
+  height: 100%;
+}
+
+.posture-legend {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-right: 30rpx;
+  margin-bottom: 10rpx;
+}
+
+.legend-color {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.normal-color {
+  background-color: #4caf50;
+}
+
+.slouching-color {
+  background-color: #ff9800;
+}
+
+.tilting-color {
+  background-color: #ff5252;
+}
+
+.legend-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 疲劳度评估卡片 */
+.fatigue-meter {
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.fatigue-bar {
+  height: 16rpx;
+  background-color: #eee;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.fatigue-level-1 {
+  height: 100%;
+  background-color: #4caf50;
+}
+
+.fatigue-level-2 {
+  height: 100%;
+  background-color: #ff9800;
+}
+
+.fatigue-level-3 {
+  height: 100%;
+  background-color: #ff5252;
+}
+
+.fatigue-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.fatigue-labels text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.fatigue-desc {
+  text-align: center;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 健康提示卡片 */
+.tips-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15rpx;
+}
+
+.tip-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #0078D7;
+  margin-right: 15rpx;
+  margin-top: 10rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* 操作按钮区 */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.action-btn {
+  width: 30%;
+  height: 160rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 15rpx;
+}
+
+.action-btn text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.toggle-btn.stop-btn {
+  background-color: #ff5252;
+}
+
+.toggle-btn.stop-btn text,
+.toggle-btn.stop-btn .action-icon {
+  color: white;
+}
+
+.toggle-btn.start-btn {
+  background-color: #4caf50;
+}
+
+.toggle-btn.start-btn text,
+.toggle-btn.start-btn .action-icon {
+  color: white;
+}
+
+/* 紧急按钮 */
+.emergency-btn {
+  background-color: #ff5252;
+  height: 90rpx;
+  border-radius: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 10rpx rgba(255, 82, 82, 0.3);
+}
+
+.emergency-btn text {
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+}

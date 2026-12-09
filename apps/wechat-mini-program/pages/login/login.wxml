@@ -1,0 +1,40 @@
+<!--login.wxml-->
+<view class="container login-container">
+  <view class="logo-container">
+    <image class="avatar-preview" src=""></image>
+    <view class="app-name">智能轮椅助手</view>
+  </view>
+
+  <!-- 错误信息显示 -->
+  <view class="error-message" wx:if="{{errorMsg}}">
+    <text>{{errorMsg}}</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <view class="form-label">用户名</view>
+      <input class="form-input" type="text" placeholder="请输入用户名" bindinput="inputUsername" value="{{username}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">密码</view>
+      <input class="form-input" password placeholder="请输入密码" bindinput="inputPassword" value="{{password}}" />
+    </view>
+
+    <view class="login-options">
+      <view class="remember-pwd">
+        <checkbox checked="{{rememberPwd}}" bindtap="toggleRememberPwd"></checkbox>
+        <text>记住用户名</text>
+      </view>
+      <view class="forgot-pwd" bindtap="forgotPassword">忘记密码</view>
+    </view>
+
+    <button class="login-btn" type="primary" bindtap="login" loading="{{isLogging}}">登录</button>
+    <button wx:if="{{wechatLogin}}" bindtap="signInWithWechat" disabled="{{isLogging}}">微信一键登录</button>
+    <button wx:if="{{previewDemo}}" bindtap="openDemo" disabled="{{isLogging}}">进入本地演示</button>
+
+    <view class="register-link">
+      还没有账号？<text class="link" bindtap="navigateToRegister">立即注册</text>
+    </view>
+  </view>
+</view>

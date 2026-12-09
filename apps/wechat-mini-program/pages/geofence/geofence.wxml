@@ -1,0 +1,93 @@
+<!--pages/geofence/geofence.wxml-->
+<view class="container">
+  <!-- 地图区域 -->
+  <view class="map-container">
+    <map id="geofenceMap"
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      circles="{{circles}}"
+      polygons="{{polygons}}"
+      show-location="{{showLocation}}"
+      bindregionchange="onMapRegionChange"
+      bindtap="onMapTap">
+    </map>
+
+    <!-- 地图控制按钮 -->
+    <view class="map-controls">
+      <view class="control-btn" bindtap="zoomIn">
+        <text class="control-icon">+</text>
+      </view>
+      <view class="control-btn" bindtap="zoomOut">
+        <text class="control-icon">-</text>
+      </view>
+      <view class="control-btn" bindtap="moveToLocation">
+        <text class="control-icon">⊙</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 围栏列表 -->
+  <view class="fence-list-section">
+    <view class="section-header">
+      <text class="section-title">已设置的围栏</text>
+      <view class="add-btn" bindtap="navigateToAddFence">
+        <text class="add-icon">+</text>
+        <text>添加围栏</text>
+      </view>
+    </view>
+
+    <view class="fence-list">
+      <block wx:if="{{fences.length > 0}}">
+        <view class="fence-item" wx:for="{{fences}}" wx:key="id" bindtap="showFenceDetail" data-fence-id="{{item.id}}">
+          <view class="fence-icon" style="background-color: {{item.color}};">
+            <image src="/images/fence.png" mode="aspectFit"></image>
+          </view>
+          <view class="fence-info">
+            <view class="fence-name">{{item.name}}</view>
+            <view class="fence-desc">{{item.desc}}</view>
+          </view>
+          <view class="fence-status">
+            <switch checked="{{item.enabled}}" bindchange="toggleFence" data-fence-id="{{item.id}}" catchlongpress="showDeleteConfirm" data-fence-id="{{item.id}}" />
+          </view>
+        </view>
+      </block>
+
+      <view class="empty-fence" wx:if="{{fences.length === 0}}">
+        <text>暂无电子围栏，点击"添加围栏"设置</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 警告设置 -->
+  <view class="settings-section">
+    <view class="section-header">
+      <text class="section-title">警告设置</text>
+    </view>
+
+    <view class="settings-list">
+      <view class="settings-item">
+        <view class="settings-label">
+          <text>围栏出入通知</text>
+        </view>
+        <switch checked="{{settings.notifyOnFenceEvent}}" bindchange="toggleSetting" data-setting="notifyOnFenceEvent" />
+      </view>
+
+      <view class="settings-item">
+        <view class="settings-label">
+          <text>声音警告</text>
+        </view>
+        <switch checked="{{settings.soundAlert}}" bindchange="toggleSetting" data-setting="soundAlert" />
+      </view>
+
+      <view class="settings-item">
+        <view class="settings-label">
+          <text>紧急联系人通知</text>
+        </view>
+        <switch checked="{{settings.notifyContacts}}" bindchange="toggleSetting" data-setting="notifyContacts" />
+      </view>
+    </view>
+  </view>
+</view>

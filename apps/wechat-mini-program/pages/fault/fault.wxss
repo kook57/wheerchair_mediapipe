@@ -1,0 +1,306 @@
+/* pages/fault/fault.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.description {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 状态概览 */
+.status-overview {
+  margin-bottom: 30rpx;
+}
+
+.status-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 10rpx;
+  position: relative;
+}
+
+.status-card.normal {
+  border-left: 8rpx solid #34c759;
+}
+
+.status-card.warning {
+  border-left: 8rpx solid #ff9500;
+}
+
+.status-card.error {
+  border-left: 8rpx solid #ff3b30;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.status-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.status-tag {
+  font-size: 26rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+}
+
+.status-tag.normal {
+  background-color: rgba(52, 199, 89, 0.2);
+  color: #34c759;
+}
+
+.status-tag.warning {
+  background-color: rgba(255, 149, 0, 0.2);
+  color: #ff9500;
+}
+
+.status-tag.error {
+  background-color: rgba(255, 59, 48, 0.2);
+  color: #ff3b30;
+}
+
+.status-description {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 0;
+  border-top: 1rpx solid #eee;
+  margin-top: 10rpx;
+}
+
+.refresh-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+  color: #0078d7;
+}
+
+.refresh-text {
+  font-size: 28rpx;
+  color: #0078d7;
+}
+
+.last-check-time {
+  font-size: 24rpx;
+  color: #8e8e93;
+  text-align: right;
+  padding: 6rpx 10rpx;
+}
+
+/* 故障列表 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 30rpx 0 20rpx;
+  color: #333;
+}
+
+.fault-list {
+  margin-bottom: 30rpx;
+}
+
+.fault-item {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  position: relative;
+}
+
+.fault-icon {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  margin-top: 6rpx;
+}
+
+.fault-icon.critical {
+  background-color: #ff3b30;
+  box-shadow: 0 0 10rpx rgba(255, 59, 48, 0.5);
+}
+
+.fault-icon.warning {
+  background-color: #ff9500;
+  box-shadow: 0 0 10rpx rgba(255, 149, 0, 0.5);
+}
+
+.fault-icon.minor {
+  background-color: #ffcc00;
+  box-shadow: 0 0 10rpx rgba(255, 204, 0, 0.5);
+}
+
+.fault-content {
+  flex: 1;
+}
+
+.fault-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.fault-description {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.fault-time {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.fault-action {
+  background-color: #0078d7;
+  color: #fff;
+  padding: 8rpx 24rpx;
+  border-radius: 100rpx;
+  font-size: 26rpx;
+  margin-left: 20rpx;
+  align-self: center;
+}
+
+/* 系统诊断 */
+.system-diagnostics {
+  margin-bottom: 40rpx;
+}
+
+.diagnostic-item {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.diagnostic-item.normal {
+  border-left: 8rpx solid #34c759;
+}
+
+.diagnostic-item.warning {
+  border-left: 8rpx solid #ff9500;
+}
+
+.diagnostic-item.error {
+  border-left: 8rpx solid #ff3b30;
+}
+
+.diagnostic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f2f2f7;
+}
+
+.diagnostic-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.diagnostic-status {
+  font-size: 26rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  text-align: center;
+}
+
+.normal .diagnostic-status {
+  background-color: rgba(52, 199, 89, 0.2);
+  color: #34c759;
+}
+
+.warning .diagnostic-status {
+  background-color: rgba(255, 149, 0, 0.2);
+  color: #ff9500;
+}
+
+.error .diagnostic-status {
+  background-color: rgba(255, 59, 48, 0.2);
+  color: #ff3b30;
+}
+
+.diagnostic-details {
+  padding: 20rpx 30rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f2f2f7;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+
+.action-button {
+  flex: 1;
+  margin: 0 10rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.action-button.primary {
+  background-color: #0078d7;
+  color: #fff;
+}
+
+.action-button.secondary {
+  background-color: #f2f2f7;
+  color: #333;
+}

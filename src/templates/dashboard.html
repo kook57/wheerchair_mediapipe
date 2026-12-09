@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13243c">
+  <title>首页 · 轮椅助手</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css', v=3) }}">
+  <script type="module" src="{{ url_for('static', filename='dashboard.js', v=3) }}"></script>
+</head>
+<body data-username="{{ username }}">
+  <a href="#workspace" class="skip-link">跳到当前页面</a>
+
+  <aside class="sidebar">
+    <a href="#overview" class="brand">
+      <span class="brand-mark" aria-hidden="true">♿︎</span>
+      <span>轮椅助手</span>
+    </a>
+    <nav class="navigation" aria-label="页面导航">
+      <a href="#overview" aria-current="page">
+        <span class="icon icon-grid" aria-hidden="true"></span>首页
+      </a>
+      <a href="#device">
+        <span class="icon icon-device" aria-hidden="true"></span>监控
+      </a>
+      <a href="#command-history">指令记录</a>
+      <a href="#battery">
+        <span class="icon icon-battery" aria-hidden="true"></span>电池
+      </a>
+      <a href="#geofence">
+        <span class="icon icon-fence" aria-hidden="true"></span>电子围栏
+      </a>
+      <a href="#route">
+        <span class="icon icon-pin" aria-hidden="true"></span>路线规划
+      </a>
+      <a href="#emergency">紧急联系人</a>
+      <a href="#settings">设置</a>
+    </nav>
+    <form class="account-session" method="post" action="{{ url_for('accounts.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ account_csrf() }}">
+      <span class="account-name" title="{{ username }}">{{ username }}</span>
+      <button type="submit">退出登录</button>
+    </form>
+    <div class="sidebar-foot">
+      <span class="sidebar-foot-icon icon icon-device" aria-hidden="true"></span>
+      <div><strong>当前服务地址</strong><span id="server-origin"></span></div>
+    </div>
+  </aside>
+
+  <main class="workspace" id="workspace" tabindex="-1">
+    <header class="page-header">
+      <div>
+        <h1 id="page-title">首页</h1>
+        <p class="update-time">最近更新 <time id="updated-at">等待数据</time></p>
+      </div>
+      <div class="page-actions">
+        <span class="status-pill" id="server-status" data-state="waiting" role="status">正在连接</span>
+        <button id="refresh" type="button" class="refresh-button">刷新数据</button>
+      </div>
+    </header>
+
+    <noscript><p class="message">请启用 JavaScript 以读取 Flask 数据。</p></noscript>
+    <p id="request-error" class="message" role="status" hidden></p>
+
+    <section id="overview" data-page="首页" aria-label="设备状态概览">
+    <div class="metrics">
+      <article class="metric">
+        <span class="metric-icon theme-blue"><span class="icon icon-device" aria-hidden="true"></span></span>
+        <div class="metric-caption">
+          <h2>设备状态</h2>
+          <strong data-value="device-state">等待数据</strong>
+          <p id="device-note">读取串口状态</p>
+        </div>
+      </article>
+      <article class="metric">
+        <span class="metric-icon theme-green"><span class="icon icon-battery" aria-hidden="true"></span></span>
+        <div class="metric-caption">
+          <h2>电池电量</h2>
+          <strong data-value="battery-level">—</strong>
+          <p data-value="battery-note">等待读数</p>
+        </div>
+      </article>
+      <article class="metric">
+        <span class="metric-icon theme-violet"><span class="icon icon-command" aria-hidden="true"></span></span>
+        <div class="metric-caption">
+          <h2>当前指令</h2>
+          <strong data-value="current-intent">—</strong>
+          <p>只读监控</p>
+        </div>
+      </article>
+      <article class="metric">
+        <span class="metric-icon theme-amber"><span class="icon icon-pin" aria-hidden="true"></span></span>
+        <div class="metric-caption">
+          <h2>定位状态</h2>
+          <strong data-value="location-state">等待数据</strong>
+          <p data-value="location-note">读取 GPS 状态</p>
+        </div>
+      </article>
+    </div>
+    <section class="panel" aria-labelledby="quick-title">
+      <h2 id="quick-title">快捷功能</h2>
+      <div class="shortcut-grid">
+        <a class="shortcut" href="#device"><strong>设备监控</strong><span>串口、指令与固件状态</span></a>
+        <a class="shortcut" href="#command-history"><strong>指令记录</strong><span>查看指令来源与发送时间</span></a>
+        <a class="shortcut" href="#battery"><strong>电池管理</strong><span>电量、电压与低电保护</span></a>
+        <a class="shortcut" href="#geofence"><strong>电子围栏</strong><span>在示意地图上预览范围</span></a>
+        <a class="shortcut" href="#route"><strong>路线规划</strong><span>打开在线地图查询</span></a>
+        <a class="shortcut" href="#emergency"><strong>紧急联系人</strong><span>保存号码并从手机拨打</span></a>
+        <a class="shortcut" href="https://www.weather.com.cn/" target="_blank" rel="noreferrer"><strong>天气预报 ↗</strong><span>在中国天气网查询城市预报</span></a>
+      </div>
+    </section>
+    </section>
+
+    <section id="geofence" class="dashboard-grid" data-page="电子围栏" hidden>
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <header class="panel-header">
+          <div>
+            <h2 id="map-title">位置地图</h2>
+            <p>查看定位标记和围栏范围</p>
+          </div>
+          <span class="tag">示意地图</span>
+        </header>
+        <div class="map">
+          <canvas id="map-canvas" aria-label="用于预览电子围栏的示意地图" role="img"></canvas>
+          <div class="map-marker">
+            <span class="pin-label">示例位置</span>
+            <span class="pin-dot" aria-hidden="true"></span>
+          </div>
+          <div class="map-controls" role="group" aria-label="地图缩放">
+            <button id="zoom-in" type="button" aria-label="放大地图" title="放大地图">+</button>
+            <button id="zoom-out" type="button" aria-label="缩小地图" title="缩小地图">−</button>
+            <button id="reset-map" type="button" aria-label="重置地图缩放" title="重置地图缩放">⊙</button>
+          </div>
+        </div>
+        <div class="map-legend">
+          <span><span class="legend-dot" aria-hidden="true"></span>示例位置</span>
+          <span id="fence-legend"><span class="legend-fence" aria-hidden="true"></span>电子围栏</span>
+          <span class="map-source">示意地图仅供预览</span>
+        </div>
+      </section>
+
+      <div class="details">
+        <section class="panel fence-panel" aria-labelledby="fence-title">
+          <header class="panel-header">
+            <h2 id="fence-title">电子围栏</h2>
+            <label class="switch" title="显示围栏">
+              <input id="fence-visible" type="checkbox" checked aria-label="在地图上显示示例围栏">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </header>
+          <div class="range-label">
+            <label for="fence-radius">示例半径</label>
+            <output id="radius-value" for="fence-radius">250 米</output>
+          </div>
+          <input id="fence-radius" type="range" min="100" max="500" step="25" value="250">
+          <div class="range-scale"><span>100 米</span><span>500 米</span></div>
+          <p class="panel-note">预览设置保存在当前浏览器。实际越界检测需要轮椅 GPS。</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="device" class="panel" data-page="设备监控" hidden>
+      <header class="panel-header">
+        <h2>设备详情</h2>
+        <span class="tag" data-value="mode-badge">等待数据</span>
+      </header>
+      <dl class="device-rows">
+        <div><dt>设备状态</dt><dd data-value="device-state">—</dd></div>
+        <div><dt>串口连接</dt><dd id="serial-state">—</dd></div>
+        <div><dt>当前指令</dt><dd data-value="current-intent">—</dd></div>
+        <div><dt>固件消息</dt><dd id="firmware-message">—</dd></div>
+        <div><dt>GPS</dt><dd data-value="location-state">—</dd></div>
+      </dl>
+      <p class="panel-note">当前网页支持只读监控。</p>
+    </section>
+
+    <section id="command-history" class="panel" data-page="指令记录" hidden>
+      <header class="panel-header"><h2>最近指令</h2></header>
+      <p class="panel-note">显示本次 Flask 运行中最近 100 条已接受的控制指令和超时自动停车。时间按本机时区显示。</p>
+      <p id="command-history-message" class="panel-note" role="status">正在读取指令记录…</p>
+      <table id="command-history-table" class="history-table" aria-label="最近指令" hidden>
+        <thead>
+          <tr><th scope="col">时间</th><th scope="col">指令</th><th scope="col">来源</th><th scope="col">模式</th></tr>
+        </thead>
+        <tbody id="command-history-rows"></tbody>
+      </table>
+    </section>
+
+    <section id="battery" class="panel" data-page="电池管理" hidden>
+      <header class="panel-header"><h2>电池读数</h2></header>
+      <dl class="device-rows">
+        <div><dt>剩余电量</dt><dd data-value="battery-level">—</dd></div>
+        <div><dt>电池电压</dt><dd id="battery-voltage">—</dd></div>
+        <div><dt>低电保护</dt><dd id="battery-protection">—</dd></div>
+      </dl>
+      <p class="panel-note" data-value="battery-note">等待读数</p>
+    </section>
+
+    <section id="route" class="panel" data-page="路线规划" hidden>
+      <header class="panel-header"><h2>查询步行路线</h2></header>
+      <p class="panel-note">在地图里选择“路线”和“步行”，再输入起点与终点。步行路线的无障碍通行条件需另行确认。</p>
+      <p class="panel-note"><a class="inline-action" href="https://map.baidu.com/" target="_blank" rel="noreferrer">打开百度地图 ↗</a></p>
+    </section>
+
+    <section id="emergency" class="panel" data-page="紧急联系人" hidden>
+      <header class="panel-header"><h2>联系人列表</h2></header>
+      <p class="panel-note">号码只保存在当前浏览器。点“拨号”会打开手机拨号界面，网页暂未接入自动求助或定位分享。</p>
+      <p id="contacts-empty" class="panel-note">还没有联系人</p>
+      <ul id="contact-list" class="contact-list" aria-label="已保存的联系人"></ul>
+      <form id="contact-form" class="tool-form" method="post">
+        <div class="account-field"><label for="contact-name">联系人姓名</label><input id="contact-name" name="contact-name" maxlength="40" required></div>
+        <div class="account-field"><label for="contact-phone">联系电话</label><input id="contact-phone" name="contact-phone" type="tel" maxlength="24" required></div>
+        <button type="submit" class="refresh-button">添加联系人</button>
+        <p id="contact-message" class="panel-note" role="status"></p>
+      </form>
+    </section>
+
+    <section id="settings" class="panel" data-page="设置" hidden>
+      <header class="panel-header"><h2>账号与显示</h2></header>
+      <dl class="device-rows"><div><dt>当前账号</dt><dd>{{ username }}</dd></div></dl>
+      <label class="setting-row" for="auto-refresh"><span>每 5 秒自动刷新设备数据</span><input id="auto-refresh" type="checkbox" checked></label>
+      <p class="panel-note">此偏好只保存在当前浏览器，仍可手动刷新。</p>
+    </section>
+  </main>
+</body>
+</html>

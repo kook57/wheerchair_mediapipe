@@ -1,0 +1,138 @@
+<!--pages/emergency/emergency.wxml-->
+<view class="container">
+  <!-- 当前位置信息 -->
+  <view class="location-card">
+    <view class="card-header">
+      <view class="card-title">
+        <image class="title-icon" src="/images/location.png" mode="aspectFit"></image>
+        <text>位置（演示）</text>
+      </view>
+      <view class="refresh-btn" bindtap="refreshLocation">
+        <text>↻</text>
+      </view>
+    </view>
+    <view class="location-content" bindtap="viewLocationDetail">
+      <view class="location-address">{{location.address}}</view>
+      <view class="location-coords">经度: {{location.longitude}} 纬度: {{location.latitude}}</view>
+    </view>
+  </view>
+
+  <!-- 紧急联系人列表 -->
+  <view class="contacts-card">
+    <view class="card-header">
+      <view class="card-title">
+        <image class="title-icon" src="/images/emergency.png" mode="aspectFit"></image>
+        <text>紧急联系人</text>
+      </view>
+      <view class="header-actions">
+        <view class="edit-mode-btn" bindtap="toggleEditMode">
+          <text>{{isEditMode ? '完成' : '编辑'}}</text>
+        </view>
+        <view class="add-btn" bindtap="addEmergencyContact">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+    <view class="contacts-list">
+      <block wx:for="{{contacts}}" wx:key="index">
+        <view class="contact-item">
+          <view class="contact-info">
+            <view class="contact-name">{{item.name}}</view>
+            <view class="contact-relation">{{item.relation}}</view>
+            <view class="contact-phone">{{item.phone}}</view>
+          </view>
+
+          <!-- 非编辑模式下的操作按钮 -->
+          <view class="contact-actions" wx:if="{{!isEditMode}}">
+            <button class="action-btn call-btn" bindtap="callEmergencyContact" data-index="{{index}}">
+              <text>呼叫</text>
+            </button>
+            <button class="action-btn location-btn" bindtap="sendLocationInfo" data-index="{{index}}">
+              <image src="/images/location.png" mode="aspectFit"></image>
+              <text>位置</text>
+            </button>
+          </view>
+
+          <!-- 编辑模式下的操作按钮 -->
+          <view class="edit-actions" wx:else>
+            <button class="edit-action-btn" bindtap="editEmergencyContact" data-index="{{index}}">
+              <text>编辑</text>
+            </button>
+            <button class="delete-action-btn" bindtap="deleteEmergencyContact" data-index="{{index}}">
+              <text>删除</text>
+            </button>
+          </view>
+        </view>
+      </block>
+
+      <!-- 添加联系人按钮 -->
+      <view class="add-contact-btn" bindtap="addEmergencyContact" wx:if="{{!isEditMode}}">
+        <text>添加新联系人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 一键紧急求助按钮 (在页面底部) -->
+  <view class="emergency-section">
+    <button class="emergency-btn" bindtap="emergencyHelp" loading="{{isLoading}}">
+      一键紧急服务
+    </button>
+    <view class="emergency-desc">点击按钮将向所有紧急联系人发送轮椅位置和求助信息</view>
+  </view>
+
+  <!-- 位置详情弹窗 -->
+  <view class="modal" wx:if="{{showLocationModal}}">
+    <view class="modal-mask" bindtap="closeLocationModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">轮椅位置详情</text>
+        <view class="modal-close" bindtap="closeLocationModal">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="location-detail">
+          <view class="detail-item">
+            <view class="detail-label">地址</view>
+            <view class="detail-value">{{location.address}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">经度</view>
+            <view class="detail-value">{{location.longitude}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">纬度</view>
+            <view class="detail-value">{{location.latitude}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系人编辑弹窗 -->
+  <view class="modal" wx:if="{{showContactModal}}">
+    <view class="modal-mask" bindtap="closeContactModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{editingIndex === -1 ? '添加联系人' : '编辑联系人'}}</text>
+        <view class="modal-close" bindtap="closeContactModal">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <view class="form-label">姓名</view>
+          <input class="form-input" placeholder="请输入联系人姓名" value="{{editingContact.name}}" bindinput="inputContactName" />
+        </view>
+        <view class="form-item">
+          <view class="form-label">电话</view>
+          <input class="form-input" placeholder="请输入联系人电话" type="number" value="{{editingContact.phone}}" bindinput="inputContactPhone" />
+        </view>
+        <view class="form-item">
+          <view class="form-label">关系</view>
+          <input class="form-input" placeholder="请输入与联系人关系" value="{{editingContact.relation}}" bindinput="inputContactRelation" />
+        </view>
+        <view class="form-actions">
+          <button class="form-btn cancel-btn" bindtap="closeContactModal">取消</button>
+          <button class="form-btn confirm-btn" bindtap="saveContact">保存</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

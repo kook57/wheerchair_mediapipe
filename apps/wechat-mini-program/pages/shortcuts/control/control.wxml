@@ -1,0 +1,76 @@
+<!--pages/shortcuts/control/control.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">轮椅控制</view>
+    <view class="subtitle">调整轮椅速度和模式</view>
+  </view>
+
+  <view class="status-card {{connected ? 'connected' : 'disconnected'}}">
+    <view class="status-icon">
+      <view class="status-dot"></view>
+    </view>
+    <view class="status-text">
+      {{connected ? '已连接' : '未连接'}}
+    </view>
+    <view class="reconnect-btn" bindtap="reconnect" wx:if="{{!connected}}">
+      重新连接
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{connected}}">
+    <view class="section-title">速度控制</view>
+    <view class="speed-display">
+      <view class="current-speed">{{currentSpeed}} <text class="unit">km/h</text></view>
+      <view class="speed-label">当前速度</view>
+    </view>
+
+    <view class="speed-control">
+      <view class="speed-limit-label">速度限制: {{speedLimit}} km/h</view>
+      <slider
+        min="0"
+        max="{{maxSpeed}}"
+        step="0.1"
+        value="{{speedLimit}}"
+        activeColor="#2196F3"
+        block-size="28"
+        block-color="#2196F3"
+        disabled="{{!controlEnabled}}"
+        bindchange="changeSpeedLimit"
+      />
+      <view class="speed-range">
+        <text>0 km/h</text>
+        <text>{{maxSpeed}} km/h</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{connected}}">
+    <view class="section-title">模式选择</view>
+    <view class="modes-grid">
+      <view class="mode-item {{item.active ? 'active' : ''}}"
+            wx:for="{{modes}}"
+            wx:key="id"
+            bindtap="switchMode"
+            data-mode="{{item.id}}"
+            disabled="{{!controlEnabled}}">
+        <view class="mode-icon {{item.icon}}"></view>
+        <view class="mode-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="emergency-section" wx:if="{{connected}}">
+    <button class="emergency-stop-btn" bindtap="emergencyStop" disabled="{{!controlEnabled}}">
+      紧急停止
+    </button>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-title">操作提示</view>
+    <view class="tips-content">
+      <view class="tip-item">• 速度限制：设置轮椅最高速度</view>
+      <view class="tip-item">• 模式选择：不同模式适应不同场景</view>
+      <view class="tip-item">• 紧急停止：紧急情况下立即停止轮椅</view>
+    </view>
+  </view>
+</view>

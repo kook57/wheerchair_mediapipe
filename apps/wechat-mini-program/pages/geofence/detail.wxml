@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="header">
+    <view class="title">围栏详情</view>
+    <view class="subtitle">{{fence.name}}</view>
+  </view>
+
+  <view class="map-container">
+    <map id="fenceMap"
+      latitude="{{fence.latitude || fence.points[0].latitude}}"
+      longitude="{{fence.longitude || fence.points[0].longitude}}"
+      scale="{{mapScale}}"
+      markers="{{markers}}"
+      circles="{{circles}}"
+      polygons="{{polygons}}"
+      show-location
+      class="map">
+    </map>
+    <view class="map-controls">
+      <view class="control-btn" bindtap="zoomIn">
+        <text class="iconfont icon-plus">+</text>
+      </view>
+      <view class="control-btn" bindtap="zoomOut">
+        <text class="iconfont icon-minus">-</text>
+      </view>
+      <view class="control-btn" bindtap="moveToCurrentLocation">
+        <text class="iconfont icon-location">📍</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-section">
+    <view class="info-item">
+      <view class="label">围栏名称</view>
+      <view class="value">{{fence.name}}</view>
+    </view>
+    <view class="info-item">
+      <view class="label">地址</view>
+      <view class="value">{{fence.address}}</view>
+    </view>
+    <view class="info-item">
+      <view class="label">围栏类型</view>
+      <view class="value">{{fence.type}}</view>
+    </view>
+    <block wx:if="{{fence.type === '圆形'}}">
+      <view class="info-item">
+        <view class="label">半径</view>
+        <view class="value">{{fence.radius}} 米</view>
+      </view>
+    </block>
+    <block wx:if="{{fence.type === '多边形'}}">
+      <view class="info-item">
+        <view class="label">顶点数</view>
+        <view class="value">{{fence.points.length}} 个</view>
+      </view>
+    </block>
+    <view class="info-item switch-item">
+      <view class="label">围栏状态</view>
+      <switch checked="{{fence.active}}" bindchange="toggleFenceStatus" color="#4080ff"/>
+    </view>
+    <view class="info-item switch-item">
+      <view class="label">通知提醒</view>
+      <switch checked="{{fence.notification}}" bindchange="toggleNotification" color="#4080ff"/>
+    </view>
+  </view>
+
+  <view class="status-section">
+    <view class="status-header">
+      <view class="status-title">当前状态</view>
+    </view>
+    <view class="status-content">
+      <view class="status-row">
+        <view class="status-label">{{phoneLocation ? '手机位置' : '演示位置'}}</view>
+        <view class="status-value">{{currentLocation.address}}</view>
+      </view>
+      <view class="status-row">
+        <view class="status-label">相对位置</view>
+        <view class="status-value">
+          <text class="status-tag {{isInside ? 'status-tag-success' : 'status-tag-warning'}}">
+            {{hasPosition ? (isInside ? '在围栏内' : '在围栏外') : '待定位'}}
+          </text>
+        </view>
+      </view>
+      <view class="status-row">
+        <view class="status-label">距离</view>
+        <view class="status-value">{{hasPosition ? distance + ' 米' : '--'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="action-btn edit-btn" bindtap="editFence">编辑围栏</button>
+    <button class="action-btn delete-btn" bindtap="deleteFence">删除围栏</button>
+    <button class="action-btn navigate-btn" bindtap="navigateToFence">导航至此</button>
+  </view>
+</view>

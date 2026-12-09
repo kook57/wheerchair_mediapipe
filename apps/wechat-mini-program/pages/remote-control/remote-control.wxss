@@ -1,0 +1,510 @@
+/* pages/remote-control/remote-control.wxss */
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  padding: 30rpx;
+  background-color: #f6f6f6;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.description {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 10rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.status-card.connected {
+  border-left: 8rpx solid #34c759;
+}
+
+.status-card.disconnected {
+  border-left: 8rpx solid #ff3b30;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.status-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-indicator {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: white;
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+  background-color: #ff3b30;
+}
+
+.status-card.connected .status-indicator {
+  background-color: #34c759;
+}
+
+.status-details {
+  border-top: 1rpx solid #eee;
+  padding-top: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15rpx;
+}
+
+.label {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.value {
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.connect-button {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+}
+
+.connect-button.connect {
+  background-color: #007aff;
+  color: white;
+}
+
+.connect-button.disconnect {
+  background-color: #ff3b30;
+  color: white;
+}
+
+/* 控制模式卡片 */
+.mode-card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.mode-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.current-mode {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.current-mode.manual-mode {
+  background-color: #e9f5ff;
+}
+
+.current-mode.eye-mode {
+  background-color: #f0f9eb;
+}
+
+.mode-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+}
+
+.mode-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.mode-info {
+  flex: 1;
+}
+
+.mode-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.mode-status {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+.mode-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mode-button {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  background-color: #007aff;
+  color: white;
+  margin: 0 10rpx;
+}
+
+.mode-button.calibrate {
+  background-color: #5ac8fa;
+}
+
+/* 视频容器 */
+.video-container {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.video-feed {
+  width: 100%;
+  height: 400rpx;
+  background-color: #000;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  position: relative;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+}
+
+.camera-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f0f0;
+}
+
+.camera-placeholder image {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.camera-placeholder text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.camera-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15rpx 30rpx;
+  background-color: #f2f2f7;
+  border-radius: 30rpx;
+}
+
+.control-button image {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+}
+
+.control-button text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 控制面板 */
+.control-panel {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.direction-controls {
+  margin-bottom: 30rpx;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.direction-button {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f2f2f7;
+}
+
+.direction-button image {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.direction-button.stop {
+  background-color: #ff3b30;
+}
+
+.direction-button.stop text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.spacer {
+  width: 120rpx;
+}
+
+.speed-control {
+  margin-top: 30rpx;
+}
+
+.speed-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+/* 眼动控制面板 */
+.eye-tracking-panel {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.eye-tracking-content {
+  padding: 20rpx;
+}
+
+.eye-tracking-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background-color: #f9f9f9;
+}
+
+.status-icon {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 12rpx;
+  margin-right: 15rpx;
+  background-color: #ff9500;
+}
+
+.eye-tracking-status.active .status-icon {
+  background-color: #34c759;
+}
+
+.eye-tracking-status.inactive .status-icon {
+  background-color: #ff3b30;
+}
+
+.eye-tracking-status text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.eye-tracking-instructions {
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.instruction-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.instruction-item {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+/* 快捷功能 */
+.quick-actions {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.action-item {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.action-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-item text {
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+}
+
+/* 未连接提示 */
+.disconnected-message {
+  margin-top: 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.disconnected-message image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.message-text {
+  font-size: 30rpx;
+  color: #666;
+  text-align: center;
+  padding: 0 60rpx;
+  line-height: 1.5;
+}
+
+/* 控制开关卡片 */
+.control-switch-card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.switch-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx;
+}
+
+.switch-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.switch-label text {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.switch-label .switch-desc {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+/* 紧急停止按钮 - 长条形 */
+.emergency-button-container {
+  margin-bottom: 30rpx;
+}
+
+.emergency-button {
+  background-color: #ff3b30;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 59, 48, 0.3);
+}
+
+.emergency-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}
+
+.emergency-button text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+}

@@ -1,0 +1,67 @@
+<!--pages/geofence/list.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">电子围栏</view>
+    <button class="add-button" bindtap="navigateToAdd">添加围栏</button>
+  </view>
+
+  <view class="fence-section">
+    <view class="section-header">
+      <view class="section-title">已设置的围栏</view>
+      <view class="section-count">共 {{fenceList.length}} 个</view>
+    </view>
+
+    <block wx:if="{{fenceList.length > 0}}">
+      <view class="fence-list">
+        <view class="fence-item" wx:for="{{fenceList}}" wx:key="id" bindtap="showFenceDetail" data-id="{{item.id}}">
+          <view class="fence-info">
+            <view class="fence-name">{{item.name}}</view>
+            <view class="fence-type">{{item.type === 'circle' ? '圆形' : '多边形'}} • {{item.address || '未知位置'}}</view>
+          </view>
+
+          <view class="fence-status">
+            <view class="status-tag {{item.active ? 'active' : 'inactive'}}">
+              {{item.active ? '已启用' : '已禁用'}}
+            </view>
+            <image class="fence-arrow" src="../../images/arrow.png" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="empty-state">
+        <image class="empty-icon" src="../../images/empty.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无围栏</view>
+        <view class="empty-desc">点击上方的"添加围栏"创建您的第一个电子围栏</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="status-section">
+    <view class="status-header">
+      <view class="status-title">当前状态</view>
+    </view>
+
+    <view class="status-card">
+      <view class="status-row">
+        <view class="status-label">轮椅位置</view>
+        <view class="status-value">{{currentLocation.address || '获取中...'}}</view>
+      </view>
+
+      <view class="status-row">
+        <view class="status-label">是否在围栏内</view>
+        <view class="status-value {{insideFence ? 'safe' : 'warning'}}">
+          {{insideFence ? '在安全区域内' : '不在安全区域内'}}
+        </view>
+      </view>
+
+      <block wx:if="{{!insideFence && currentFence}}">
+        <view class="status-row">
+          <view class="status-label">最近围栏</view>
+          <view class="status-value">{{currentFence.name}}（距离 {{distanceToFence}}米）</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

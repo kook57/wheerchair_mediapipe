@@ -1,0 +1,115 @@
+<!--pages/geofence/add.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">添加电子围栏</view>
+    <view class="subtitle">在地图上创建新的安全区域</view>
+  </view>
+
+  <view class="map-container">
+    <map id="fenceMap"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      show-location="{{true}}"
+      markers="{{markers}}"
+      polygons="{{polygons}}"
+      circles="{{circles}}"
+      bindregionchange="onMapRegionChange"
+      bindtap="onMapTap">
+    </map>
+
+    <view class="map-controls">
+      <view class="control-button" bindtap="zoomIn">
+        <text class="control-icon">+</text>
+      </view>
+      <view class="control-button" bindtap="zoomOut">
+        <text class="control-icon">-</text>
+      </view>
+      <view class="control-button" bindtap="moveToCurrentLocation">
+        <text class="control-icon">📍</text>
+      </view>
+      <view class="control-button" bindtap="toggleFenceType">
+        <text class="control-icon">{{fenceType === 'circle' ? '⭕' : (fenceType === 'polygon' ? '△' : '✏️')}}</text>
+      </view>
+      <view class="control-button" bindtap="resetFence">
+        <text class="control-icon">↺</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">围栏设置</view>
+
+    <view class="input-item">
+      <view class="input-label">围栏名称</view>
+      <input class="input-field" placeholder="输入围栏名称" value="{{fenceName}}" bindinput="onFenceNameInput" />
+    </view>
+
+    <view class="fence-type-selector">
+      <view class="selector-title">围栏类型</view>
+      <view class="selector-options">
+        <view class="selector-option {{fenceType === 'circle' ? 'selected' : ''}}" bindtap="selectCircleFence">
+          <view class="option-icon circle-icon"></view>
+          <view class="option-text">圆形围栏</view>
+        </view>
+        <view class="selector-option {{fenceType === 'polygon' ? 'selected' : ''}}" bindtap="selectPolygonFence">
+          <view class="option-icon polygon-icon"></view>
+          <view class="option-text">多边形围栏</view>
+        </view>
+        <view class="selector-option {{fenceType === 'custom' ? 'selected' : ''}}" bindtap="selectCustomFence">
+          <view class="option-icon custom-icon"></view>
+          <view class="option-text">自定义围栏</view>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{fenceType === 'circle'}}">
+      <view class="input-item">
+        <view class="input-label">半径 (米): {{radius}}</view>
+        <input class="input-field" type="number" placeholder="输入半径" value="{{radius}}" bindinput="onRadiusInput" />
+        <view class="slider-container">
+          <slider min="50" max="1000" step="10" value="{{radius}}" block-size="20" activeColor="#1976D2" backgroundColor="#e0e0e0" bindchange="adjustRadius" show-value="{{false}}" />
+        </view>
+      </view>
+    </block>
+
+    <view class="notification-options">
+      <view class="notification-title">通知设置</view>
+
+      <view class="notification-item">
+        <view class="notification-text">
+          <view class="notification-label">离开围栏提醒</view>
+          <view class="notification-desc">当轮椅离开围栏区域时通知</view>
+        </view>
+        <view class="notification-switch {{exitNotification ? 'active' : ''}}" bindtap="toggleExitNotification">
+          <view class="switch-handle"></view>
+        </view>
+      </view>
+
+      <view class="notification-item">
+        <view class="notification-text">
+          <view class="notification-label">紧急联系人通知</view>
+          <view class="notification-desc">同时通知紧急联系人</view>
+        </view>
+        <view class="notification-switch {{contactNotification ? 'active' : ''}}" bindtap="toggleContactNotification">
+          <view class="switch-handle"></view>
+        </view>
+      </view>
+
+      <view class="notification-item">
+        <view class="notification-text">
+          <view class="notification-label">声音提醒</view>
+          <view class="notification-desc">启用声音提醒功能</view>
+        </view>
+        <view class="notification-switch {{soundAlert ? 'active' : ''}}" bindtap="toggleSoundAlert">
+          <view class="switch-handle"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="action-button cancel" bindtap="onCancel">取消</button>
+    <button class="action-button save {{canSave ? '' : 'disabled'}}" disabled="{{!canSave}}" bindtap="onSave">保存</button>
+  </view>
+</view>

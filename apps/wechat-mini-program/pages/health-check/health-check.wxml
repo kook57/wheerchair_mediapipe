@@ -1,0 +1,78 @@
+<!--pages/health-check/health-check.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">健康检测</view>
+    <view class="description">实时监测轮椅使用者的健康状况</view>
+  </view>
+
+  <view class="health-status-card">
+    <view class="health-metrics">
+      <view class="metric-item">
+        <view class="metric-value">{{heartRate}} <text class="unit">bpm</text></view>
+        <view class="metric-label">心率</view>
+        <view class="metric-status {{heartRateStatus}}">{{heartRateStatusText}}</view>
+      </view>
+
+      <view class="metric-item">
+        <view class="metric-value">{{oxygenLevel}}%</view>
+        <view class="metric-label">血氧</view>
+        <view class="metric-status {{oxygenStatus}}">{{oxygenStatusText}}</view>
+      </view>
+
+      <view class="metric-item">
+        <view class="metric-value">{{bodyTemp}} <text class="unit">°C</text></view>
+        <view class="metric-label">体温</view>
+        <view class="metric-status {{tempStatus}}">{{tempStatusText}}</view>
+      </view>
+    </view>
+
+    <view class="last-update">上次更新: {{lastUpdate}}</view>
+  </view>
+
+  <!-- 健康数据图表 -->
+  <view class="health-charts-card">
+    <view class="card-title">健康趋势</view>
+    <view class="chart-tabs">
+      <view class="chart-tab {{activeChart === 'heartRate' ? 'active' : ''}}" bindtap="switchChart" data-type="heartRate">心率</view>
+      <view class="chart-tab {{activeChart === 'oxygen' ? 'active' : ''}}" bindtap="switchChart" data-type="oxygen">血氧</view>
+      <view class="chart-tab {{activeChart === 'temperature' ? 'active' : ''}}" bindtap="switchChart" data-type="temperature">体温</view>
+    </view>
+
+    <view class="chart-container">
+      <canvas wx:if="{{activeChart === 'heartRate'}}" type="2d" id="heartRateChart" class="health-chart"></canvas>
+      <canvas wx:if="{{activeChart === 'oxygen'}}" type="2d" id="oxygenChart" class="health-chart"></canvas>
+      <canvas wx:if="{{activeChart === 'temperature'}}" type="2d" id="temperatureChart" class="health-chart"></canvas>
+    </view>
+
+    <view class="chart-legend">
+      <view class="time-range">
+        <text class="time-label">{{chartTimeRange}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="monitor-card">
+    <view class="card-title">实时监测</view>
+    <view class="monitoring-status {{isMonitoring ? 'active' : ''}}">
+      <view class="status-dot"></view>
+      <text>{{isMonitoring ? '监测中' : '未监测'}}</text>
+    </view>
+
+    <view class="monitor-button {{isMonitoring ? 'stop' : 'start'}}" bindtap="toggleMonitoring">
+      {{isMonitoring ? '停止监测' : '开始监测'}}
+    </view>
+  </view>
+
+  <view class="emergency-card">
+    <view class="card-title">紧急联系人</view>
+    <view class="contact-info">
+      <view class="contact-name">{{emergencyContact.name}}</view>
+      <view class="contact-relation">{{emergencyContact.relation}}</view>
+      <view class="contact-phone">{{emergencyContact.phone}}</view>
+    </view>
+
+    <view class="emergency-call-button" bindtap="callEmergencyContact">
+      紧急呼叫
+    </view>
+  </view>
+</view>

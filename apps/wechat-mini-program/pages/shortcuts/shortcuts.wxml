@@ -1,0 +1,31 @@
+<!--pages/shortcuts/shortcuts.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">快捷功能</view>
+    <view class="subtitle">一键触发常用操作</view>
+  </view>
+
+  <view class="shortcuts-grid">
+    <view class="shortcut-card"
+          wx:for="{{shortcuts}}"
+          wx:key="id"
+          bindtap="handleShortcutTap"
+          data-id="{{item.id}}"
+          style="background-color: {{item.color}}">
+      <view class="shortcut-icon">
+        <image src="{{item.icon}}" mode="aspectFit"></image>
+      </view>
+      <view class="shortcut-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-title">使用提示</view>
+    <view class="tips-content">
+      <view class="tip-item">• 一键呼叫：直接拨打紧急联系人电话</view>
+      <view class="tip-item">• 位置共享：快速分享您的实时位置</view>
+      <view class="tip-item">• 紧急求助：发送SOS信息给紧急联系人</view>
+      <view class="tip-item">• 轮椅控制：快速调整轮椅速度和模式</view>
+    </view>
+  </view>
+</view>

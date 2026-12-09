@@ -1,0 +1,110 @@
+<!--pages/weather/weather.wxml-->
+<view class="container">
+  <view wx:if="{{!weatherApi}}" style="padding:12px;color:#555">演示天气数据</view>
+  <!-- 天气头部 -->
+  <view class="weather-header">
+    <view class="location-info">
+      <view class="location">{{location.city}} {{location.district}}</view>
+      <view class="update-time">更新时间：{{updateTime}}</view>
+    </view>
+    <view class="refresh-btn" bindtap="refreshWeather">
+      <text>↻</text>
+    </view>
+  </view>
+
+  <!-- 当前天气 -->
+  <view wx:if="{{weatherError}}" class="no-alert">{{weatherError}}</view>
+  <view wx:if="{{currentWeather}}" class="current-weather">
+    <view class="current-weather-left">
+      <view class="temperature">{{currentWeather.temperature}}°</view>
+      <view class="weather-desc">{{currentWeather.weatherDesc}}</view>
+      <view class="other-info">
+        <text>湿度 {{currentWeather.humidity}}%</text>
+        <text>风力 {{currentWeather.windPower}}</text>
+      </view>
+    </view>
+    <view class="current-weather-right">
+      <image class="weather-icon" src="/images/weather.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 天气预警 -->
+  <view class="weather-alert" wx:if="{{weatherAlerts.length > 0}}">
+    <view class="section-title">气象预警</view>
+    <view class="alert-list">
+      <view class="alert-item {{alert.level}}" wx:for="{{weatherAlerts}}" wx:for-item="alert" wx:key="id" bindtap="showAlertDetail" data-alert="{{alert}}">
+        <view class="alert-icon">
+        </view>
+        <view class="alert-content">
+          <view class="alert-title">{{alert.title}}</view>
+          <view class="alert-time">{{alert.publishTime}}</view>
+        </view>
+        <view class="alert-level {{alert.level}}">
+          <text>{{alert.levelName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="no-alert" wx:else>
+    <text>{{alertsError || '当前无气象预警信息'}}</text>
+  </view>
+
+  <!-- 预警设置 -->
+  <view class="alert-settings" wx:if="{{!weatherApi}}">
+    <view class="section-title">预警设置</view>
+    <view class="settings-list">
+      <view class="settings-item">
+        <text class="settings-label">接收预警通知</text>
+        <switch checked="{{settings.receiveAlerts}}" bindchange="toggleSetting" data-setting="receiveAlerts" color="#0078D7"></switch>
+      </view>
+      <view class="settings-item">
+        <text class="settings-label">声音提醒</text>
+        <switch checked="{{settings.soundAlert}}" bindchange="toggleSetting" data-setting="soundAlert" color="#0078D7"></switch>
+      </view>
+      <view class="settings-item">
+        <text class="settings-label">震动提醒</text>
+        <switch checked="{{settings.vibrationAlert}}" bindchange="toggleSetting" data-setting="vibrationAlert" color="#0078D7"></switch>
+      </view>
+      <view class="settings-item">
+        <text class="settings-label">实时路况提醒</text>
+        <switch checked="{{settings.trafficAlert}}" bindchange="toggleSetting" data-setting="trafficAlert" color="#0078D7"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预警历史 -->
+  <view class="alert-history" wx:if="{{!weatherApi}}">
+    <view class="section-title">历史预警记录</view>
+    <view class="history-list" wx:if="{{alertHistory.length > 0}}">
+      <view class="history-item" wx:for="{{alertHistory}}" wx:key="id" bindtap="showHistoryDetail" data-history="{{item}}">
+        <view class="history-icon {{item.level}}">
+        </view>
+        <view class="history-content">
+          <view class="history-title">{{item.title}}</view>
+          <view class="history-time">{{item.time}}</view>
+        </view>
+        <view class="history-status {{item.status === 'active' ? 'active' : 'ended'}}">
+          <text>{{item.status === 'active' ? '生效中' : '已结束'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="no-history" wx:else>
+      <text>暂无历史预警记录</text>
+    </view>
+  </view>
+
+  <!-- 天气影响提示 -->
+  <view class="weather-impacts">
+    <view class="section-title">行动提示</view>
+    <view class="impact-content">
+      <view class="impact-item" wx:for="{{weatherImpacts}}" wx:key="type">
+        <view class="impact-icon">
+        </view>
+        <view class="impact-info">
+          <view class="impact-title">{{item.title}}</view>
+          <view class="impact-desc">{{item.description}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

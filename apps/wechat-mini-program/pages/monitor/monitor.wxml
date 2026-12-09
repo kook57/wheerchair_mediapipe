@@ -1,0 +1,104 @@
+<!--monitor.wxml-->
+<view class="container">
+  <!-- 地图区域 -->
+  <view class="map-container">
+    <map id="wheelchairMap"
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      polyline="{{polyline}}"
+      show-location="{{phoneLocation && showLocation}}">
+    </map>
+  </view>
+
+  <!-- 地图控制按钮 -->
+  <view class="map-controls">
+    <view class="control-btn" bindtap="zoomIn">
+      <text class="control-icon">+</text>
+    </view>
+    <view class="control-btn" bindtap="zoomOut">
+      <text class="control-icon">-</text>
+    </view>
+    <view class="control-btn" bindtap="moveToLocation">
+      <text class="control-icon">⊙</text>
+    </view>
+  </view>
+
+  <!-- 连接状态指示器 -->
+  <view class="connection-status {{connectStatus}}">
+    <text class="status-dot"></text>
+    <text class="status-text">{{deviceMessage}}</text>
+  </view>
+
+  <!-- 状态卡片 -->
+  <view class="status-card {{batteryPercentage <= lowBatteryThreshold ? 'low-battery-alert' : ''}}">
+    <view class="status-header">
+      <text class="status-title">轮椅状态</text>
+      <text class="status-indicator status-{{status}}">{{status === 'normal' ? '正常' : status === 'warning' ? '低电' : '待确认'}}</text>
+    </view>
+
+    <view class="status-details">
+      <view class="status-row" bindtap="onLocationClick">
+        <text class="status-label">{{phoneLocation ? '手机位置' : '演示位置'}}</text>
+        <text class="status-value">{{address}}</text>
+      </view>
+
+      <view class="status-row">
+        <text class="status-label">电池电量</text>
+        <view class="battery-indicator">
+          <progress wx:if="{{batteryPercentage !== null}}" percent="{{batteryPercentage}}" stroke-width="3" color="{{batteryColor}}" />
+          <text class="status-value {{batteryStatus === 'low' ? 'low-battery-text' : ''}}">{{batteryPercentage === null ? '--' : batteryPercentage + '%'}}</text>
+        </view>
+      </view>
+
+      <view class="status-row">
+        <text class="status-label">{{phoneLocation ? '手机定位速度' : '演示速度'}}</text>
+        <text class="status-value">{{currentSpeed}} km/h</text>
+      </view>
+
+      <view class="status-row">
+        <text class="status-label">预计续航</text>
+        <text class="status-value">{{estimatedRange}}</text>
+      </view>
+
+      <view class="status-row">
+        <text class="status-label">{{phoneLocation ? '手机记录距离' : '演示距离'}}</text>
+        <text class="status-value">{{totalDistance}} 千米</text>
+      </view>
+
+      <view class="status-row">
+        <text class="status-label">上次更新</text>
+        <text class="status-value">{{lastUpdate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-card" wx:if="{{phoneLocation}}">
+    <button size="mini" bindtap="toggleTracking">{{isTracking ? '停止手机跟踪' : '开始手机跟踪'}}</button>
+    <button size="mini" wx:if="{{isTracking}}" bindtap="toggleRouteRecording">{{isRecordingRoute ? '停止记录轨迹' : '记录轨迹'}}</button>
+    <button size="mini" wx:if="{{historyPositions.length}}" bindtap="clearRouteHistory">清除轨迹</button>
+  </view>
+
+  <view class="remote-control">
+    <view class="remote-header">
+      <text class="remote-title">{{deviceConfigured ? '远程控制' : '远程控制演示'}}</text>
+      <switch checked="{{remoteControlEnabled}}" bindchange="toggleRemoteControl" />
+    </view>
+    <view class="remote-buttons" wx:if="{{remoteControlEnabled}}">
+      <view class="remote-row"><button class="remote-btn direction-btn" size="mini" data-command="2" bindtap="sendRemoteDirection">前进</button></view>
+      <view class="remote-row">
+        <button class="remote-btn direction-btn" size="mini" data-command="4" bindtap="sendRemoteDirection">左转</button>
+        <button class="remote-btn stop-btn" size="mini" data-command="0" bindtap="sendRemoteDirection">停止</button>
+        <button class="remote-btn direction-btn" size="mini" data-command="3" bindtap="sendRemoteDirection">右转</button>
+      </view>
+      <view class="remote-row"><button class="remote-btn direction-btn" size="mini" data-command="1" bindtap="sendRemoteDirection">后退</button></view>
+    </view>
+  </view>
+
+  <!-- 紧急按钮 -->
+  <view class="emergency-btn" bindtap="emergencyCall">
+    <text class="emergency-text">紧急求助</text>
+  </view>
+</view>

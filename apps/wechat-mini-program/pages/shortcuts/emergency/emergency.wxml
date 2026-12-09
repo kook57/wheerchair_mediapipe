@@ -1,0 +1,53 @@
+<!--pages/shortcuts/emergency/emergency.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">紧急求助</view>
+    <view class="subtitle">发送SOS信息给紧急联系人</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">选择联系人</view>
+    <view class="contacts-list">
+      <view class="contact-item {{item.selected ? 'selected' : ''}}"
+            wx:for="{{contacts}}"
+            wx:key="id"
+            bindtap="selectContact"
+            data-id="{{item.id}}">
+        <view class="contact-info">
+          <view class="contact-name">{{item.name}}</view>
+          <view class="contact-phone">{{item.phone}}</view>
+        </view>
+        <view class="contact-select">
+          <view class="select-circle {{item.selected ? 'active' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">求助信息</view>
+    <view class="message-input">
+      <textarea value="{{message}}" bindinput="inputMessage" placeholder="输入求助信息" maxlength="200"></textarea>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">位置信息</view>
+    <view class="location-info">
+      <view class="location-status" wx:if="{{location}}">
+        <text>已获取位置信息</text>
+        <text class="location-accuracy">精确度: {{location.accuracy}}米</text>
+      </view>
+      <view class="location-status error" wx:else>
+        <text>未能获取位置信息</text>
+      </view>
+      <view class="refresh-btn" bindtap="refreshLocation">
+        <text>刷新位置</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="send-btn" bindtap="sendEmergency" disabled="{{isSending}}">发送紧急求助</button>
+  </view>
+</view>

@@ -1,0 +1,136 @@
+<!--pages/fault/fault.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">故障检测</view>
+    <view class="description">检测和诊断轮椅各系统故障</view>
+  </view>
+
+  <!-- 系统状态概览 -->
+  <view class="status-overview">
+    <view class="status-card {{systemStatus.statusClass}}">
+      <view class="status-header">
+        <view class="status-title">系统状态</view>
+        <view class="status-tag {{systemStatus.statusClass}}">{{systemStatus.statusText}}</view>
+      </view>
+      <view class="status-description">
+        {{systemStatus.description}}
+      </view>
+      <view class="refresh-button" bindtap="refreshDiagnostics">
+        <text class="refresh-icon">↻</text>
+        <text class="refresh-text">刷新检测</text>
+      </view>
+    </view>
+
+    <view class="last-check-time">上次检测: {{lastCheckTime}}</view>
+  </view>
+
+  <!-- 故障列表 -->
+  <view class="fault-list" wx:if="{{faults.length > 0}}">
+    <view class="section-title">检测到的故障</view>
+    <view class="fault-item" wx:for="{{faults}}" wx:key="id">
+      <view class="fault-icon {{item.level}}"></view>
+      <view class="fault-content">
+        <view class="fault-title">{{item.title}}</view>
+        <view class="fault-description">{{item.description}}</view>
+        <view class="fault-time">发生时间: {{item.time}}</view>
+      </view>
+      <view class="fault-action" bindtap="handleFault" data-id="{{item.id}}">
+        <text>处理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统检测 -->
+  <view class="section-title">系统检测</view>
+  <view class="system-diagnostics">
+    <view class="diagnostic-item {{getStatusClass(diagnostics.battery.status)}}">
+      <view class="diagnostic-header">
+        <view class="diagnostic-title">电池系统</view>
+        <view class="diagnostic-status">{{diagnostics.battery.status}}</view>
+      </view>
+      <view class="diagnostic-details">
+        <view class="detail-item">
+          <text class="detail-label">电池电压</text>
+          <text class="detail-value">{{diagnostics.battery.voltage}}V</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">充放电电流</text>
+          <text class="detail-value">{{diagnostics.battery.current}}A</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">电池温度</text>
+          <text class="detail-value">{{diagnostics.battery.temperature}}°C</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="diagnostic-item {{getStatusClass(diagnostics.motor.status)}}">
+      <view class="diagnostic-header">
+        <view class="diagnostic-title">电机系统</view>
+        <view class="diagnostic-status">{{diagnostics.motor.status}}</view>
+      </view>
+      <view class="diagnostic-details">
+        <view class="detail-item">
+          <text class="detail-label">左电机转速</text>
+          <text class="detail-value">{{diagnostics.motor.leftRPM}}RPM</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">右电机转速</text>
+          <text class="detail-value">{{diagnostics.motor.rightRPM}}RPM</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">电机温度</text>
+          <text class="detail-value">{{diagnostics.motor.temperature}}°C</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="diagnostic-item {{getStatusClass(diagnostics.controller.status)}}">
+      <view class="diagnostic-header">
+        <view class="diagnostic-title">控制器系统</view>
+        <view class="diagnostic-status">{{diagnostics.controller.status}}</view>
+      </view>
+      <view class="diagnostic-details">
+        <view class="detail-item">
+          <text class="detail-label">CPU温度</text>
+          <text class="detail-value">{{diagnostics.controller.cpuTemp}}°C</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">信号强度</text>
+          <text class="detail-value">{{diagnostics.controller.signalStrength}}%</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">系统延迟</text>
+          <text class="detail-value">{{diagnostics.controller.latency}}ms</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="diagnostic-item {{getStatusClass(diagnostics.sensors.status)}}">
+      <view class="diagnostic-header">
+        <view class="diagnostic-title">传感器系统</view>
+        <view class="diagnostic-status">{{diagnostics.sensors.status}}</view>
+      </view>
+      <view class="diagnostic-details">
+        <view class="detail-item">
+          <text class="detail-label">GPS状态</text>
+          <text class="detail-value">{{diagnostics.sensors.gpsStatus}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">陀螺仪状态</text>
+          <text class="detail-value">{{diagnostics.sensors.gyroStatus}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">距离传感器</text>
+          <text class="detail-value">{{diagnostics.sensors.proximityStatus}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-button secondary" bindtap="showReportHistory">历史报告</button>
+    <button class="action-button primary" bindtap="contactTechnician">联系技术员</button>
+  </view>
+</view>

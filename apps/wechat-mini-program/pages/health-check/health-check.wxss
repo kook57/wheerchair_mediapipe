@@ -1,0 +1,262 @@
+/* pages/health-check/health-check.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.description {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.health-status-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.health-metrics {
+  display: flex;
+  justify-content: space-between;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  flex: 1;
+}
+
+.metric-value {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.unit {
+  font-size: 24rpx;
+  font-weight: normal;
+}
+
+.metric-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.metric-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 100rpx;
+  background-color: #e5e5ea;
+  color: #8e8e93;
+}
+
+.metric-status.normal {
+  background-color: rgba(52, 199, 89, 0.2);
+  color: #34c759;
+}
+
+.metric-status.warning {
+  background-color: rgba(255, 149, 0, 0.2);
+  color: #ff9500;
+}
+
+.metric-status.alert {
+  background-color: rgba(255, 59, 48, 0.2);
+  color: #ff3b30;
+}
+
+.last-update {
+  text-align: right;
+  font-size: 24rpx;
+  color: #8e8e93;
+  margin-top: 20rpx;
+}
+
+/* 健康图表样式 */
+.health-charts-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.chart-tabs {
+  display: flex;
+  border-bottom: 2rpx solid #f0f0f0;
+  margin-bottom: 20rpx;
+}
+
+.chart-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.chart-tab.active {
+  color: #0078d7;
+  font-weight: 500;
+}
+
+.chart-tab.active:after {
+  content: '';
+  position: absolute;
+  bottom: -2rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #0078d7;
+  border-radius: 2rpx;
+}
+
+.chart-container {
+  width: 100%;
+  height: 400rpx;
+  position: relative;
+}
+
+.health-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
+.time-range {
+  font-size: 24rpx;
+  color: #8e8e93;
+  text-align: center;
+}
+
+.monitor-card, .emergency-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.monitoring-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.status-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: #8e8e93;
+  margin-right: 10rpx;
+}
+
+.monitoring-status.active .status-dot {
+  background-color: #34c759;
+  box-shadow: 0 0 10rpx rgba(52, 199, 89, 0.5);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.monitor-button {
+  width: 100%;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.monitor-button.start {
+  background-color: #0078d7;
+  color: #fff;
+}
+
+.monitor-button.stop {
+  background-color: #ff3b30;
+  color: #fff;
+}
+
+.contact-info {
+  margin-bottom: 30rpx;
+}
+
+.contact-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.contact-relation {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.contact-phone {
+  font-size: 28rpx;
+  color: #0078d7;
+}
+
+.emergency-call-button {
+  width: 100%;
+  height: 80rpx;
+  border-radius: 40rpx;
+  background-color: #ff3b30;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 500;
+}

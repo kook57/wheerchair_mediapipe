@@ -1,0 +1,68 @@
+{
+  "mysql": {
+    "client": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "database": "wheelchair_assistant",
+    "user": "wheelchair_app",
+    "password": "",
+    "account_host": "localhost",
+    "admin_user": "root",
+    "ssl_mode": "DISABLED"
+  },
+  "accounts": {
+    "java_home": "",
+    "maven": "mvn",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "jwt_key_base64": "",
+    "jwt_lifetime_ms": 86400000,
+    "preview_demo": false,
+    "wechat_app_secret": ""
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "accounts_url": "",
+    "session_secret": ""
+  },
+  "device": {
+    "host": "127.0.0.1",
+    "port": 9600,
+    "allowed_client_ip": ""
+  },
+  "mini_program": {
+    "app_id": "touristappid",
+    "accounts_url": "",
+    "services_url": "",
+    "device_url": "",
+    "map_api": false,
+    "weather_api": false,
+    "phone_location": false,
+    "wechat_login": false,
+    "devtools_skip_url_check": true
+  },
+  "mobile_services": {
+    "tencent_map_key": "",
+    "route_mode": "walking",
+    "seniverse_key": "",
+    "weather_location": "guiyang"
+  },
+  "vision": {
+    "camera_index": 0,
+    "video": "",
+    "gesture_model": ""
+  },
+  "hardware": {
+    "serial_port": "",
+    "serial_protocol": "wheelchair",
+    "stm32": {
+      "platformio": "pio",
+      "environment": "stm32f103c8_bench",
+      "adc_reference_mv": 3300,
+      "battery_divider": 11,
+      "left_polarity": 1,
+      "right_polarity": 1
+    }
+  }
+}

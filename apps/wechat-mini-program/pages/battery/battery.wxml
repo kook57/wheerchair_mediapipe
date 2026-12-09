@@ -1,0 +1,70 @@
+<!--pages/battery/battery.wxml-->
+<view class="container">
+  <view class="battery-status-card">
+    <view class="battery-status-header">
+      <text class="battery-title">电池状态（模拟）</text>
+      <view class="battery-percentage">{{batteryInfo.percentage}}%</view>
+    </view>
+
+    <view class="battery-progress">
+      <progress percent="{{batteryInfo.percentage}}" stroke-width="12" activeColor="{{batteryInfo.percentage <= 20 ? '#ff3b30' : batteryInfo.percentage <= 40 ? '#ff9500' : '#07c160'}}" backgroundColor="#eeeeee" />
+    </view>
+
+    <view class="battery-details">
+      <view class="detail-item">
+        <text class="detail-label">健康状况</text>
+        <text class="detail-value">{{batteryInfo.health}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">预计续航</text>
+        <text class="detail-value">{{batteryInfo.estimatedRange}}公里</text>
+      </view>
+
+    </view>
+  </view>
+
+  <view class="options-card">
+    <view class="options-header">
+      <text class="options-title">电池管理</text>
+    </view>
+
+
+
+    <view class="option-item">
+      <view class="option-label">
+        <text>电量预警阈值</text>
+        <text class="option-desc">当电量低于此值时将发出提醒</text>
+      </view>
+      <view class="threshold-slider">
+        <slider min="10" max="40" value="{{alertThreshold}}" activeColor="#0078D7" backgroundColor="#d9d9d9" block-size="28" bindchange="changeAlertThreshold" show-value="true" />
+      </view>
+    </view>
+  </view>
+
+
+
+  <view class="tips-card">
+    <view class="tips-header">
+      <text class="tips-title">电池使用建议</text>
+    </view>
+
+    <view class="tips-content">
+      <view class="tip-item">
+        <view class="tip-dot"></view>
+        <text>建议在电量低于20%时及时充电，避免过度放电</text>
+      </view>
+      <view class="tip-item">
+        <view class="tip-dot"></view>
+        <text>使用原装充电器，避免使用未经认证的第三方充电设备</text>
+      </view>
+      <view class="tip-item">
+        <view class="tip-dot"></view>
+        <text>避免在极端温度环境下使用和充电</text>
+      </view>
+      <view class="tip-item">
+        <view class="tip-dot"></view>
+        <text>长时间不使用时，保持电量在40%-60%之间存放</text>
+      </view>
+    </view>
+  </view>
+</view>

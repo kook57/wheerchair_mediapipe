@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "轮椅助手",
+  "navigationBarBackgroundColor": "#0078D7",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}

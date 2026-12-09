@@ -1,0 +1,400 @@
+/**monitor.wxss**/
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f6f6f6;
+  overflow: auto;
+}
+
+.map-container {
+  width: 100%;
+  height: 60vh;
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-controls {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.control-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: white;
+  border-radius: 8rpx;
+  margin-bottom: 15rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.control-icon {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.control-btn.active {
+  background-color: #0078D7;
+}
+
+.control-btn.active .control-icon {
+  color: white;
+}
+
+/* 连接状态样式 */
+.connection-status {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 30rpx;
+  padding: 10rpx 20rpx;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.connection-status.connected .status-dot {
+  background-color: #07c160;
+}
+
+.connection-status.connecting .status-dot {
+  background-color: #ffa500;
+  animation: blink 1s infinite;
+}
+
+.connection-status.disconnected .status-dot {
+  background-color: #ff3b30;
+}
+
+@keyframes blink {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.connected-time {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 10rpx;
+}
+
+/* 路线控制按钮样式 */
+.route-controls {
+  position: absolute;
+  bottom: 40vh;
+  left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.route-btn {
+  background-color: white;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+  padding: 10rpx 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.route-btn.recording {
+  background-color: #ff3b30;
+}
+
+.route-btn-text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.route-btn.recording .route-btn-text {
+  color: white;
+}
+
+.status-card {
+  width: 94%;
+  margin: 20rpx auto;
+  border-radius: 16rpx;
+  background-color: white;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+
+.low-battery-alert {
+  background-color: rgba(255, 59, 48, 0.05);
+  border: 2rpx solid #ff3b30;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); }
+  70% { box-shadow: 0 0 0 10rpx rgba(255, 59, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.status-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-indicator {
+  font-size: 28rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 50rpx;
+  font-weight: bold;
+}
+
+.status-normal {
+  background-color: #ecf9f0;
+  color: #07c160;
+}
+
+.status-warning {
+  background-color: #fff8e6;
+  color: #ffa500;
+}
+
+.status-danger {
+  background-color: #fef0f0;
+  color: #ff3b30;
+}
+
+.status-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.status-row:last-child {
+  border-bottom: none;
+}
+
+.status-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.status-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.battery-indicator {
+  display: flex;
+  align-items: center;
+  width: 50%;
+}
+
+.battery-indicator progress {
+  flex: 1;
+  margin-right: 15rpx;
+}
+
+.low-battery-text {
+  color: #ff3b30;
+  font-weight: bold;
+}
+
+/* 天气信息样式 */
+.weather-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.weather-temp {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.weather-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.weather-humidity {
+  font-size: 22rpx;
+  color: #888;
+}
+
+.weather-icon {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.speed-control {
+  width: 94%;
+  margin: 10rpx auto;
+  padding: 20rpx;
+  background-color: white;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.speed-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+/* 远程控制样式 */
+.remote-control {
+  width: 94%;
+  margin: 10rpx auto;
+  padding: 20rpx;
+  background-color: white;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.remote-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.remote-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.remote-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.remote-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15rpx;
+  width: 100%;
+}
+
+.remote-btn, .remote-btn-placeholder {
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 10rpx;
+}
+
+.remote-btn {
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.direction-icon {
+  font-size: 48rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.direction-btn:active {
+  background-color: #0078D7;
+}
+
+.direction-btn:active .direction-icon {
+  color: white;
+}
+
+.stop-btn {
+  background-color: #ff3b30;
+}
+
+.stop-btn .direction-icon {
+  color: white;
+}
+
+.emergency-btn {
+  width: 94%;
+  height: 100rpx;
+  margin: 20rpx auto;
+  background-color: #ff3b30;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 10rpx rgba(255, 59, 48, 0.3);
+}
+
+.emergency-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+}
+
+/* 添加控制说明样式 */
+.control-instruction {
+  margin-top: 20rpx;
+  padding: 10rpx 0;
+  text-align: center;
+  border-top: 1rpx solid #eee;
+}
+
+.instruction-text {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.connection-info {
+  display: block;
+  font-size: 22rpx;
+  color: #0078D7;
+}

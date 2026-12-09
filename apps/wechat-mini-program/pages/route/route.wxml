@@ -1,0 +1,146 @@
+<!--pages/route/route.wxml-->
+<view class="route-container">
+  <view style="padding:8px;color:#555">{{mapApi ? '道路路线 · 腾讯地图' : '路线为直线演示'}}</view>
+  <!-- 地图容器 -->
+  <view class="map-container">
+    <map
+      id="map"
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      polyline="{{polyline}}"
+      include-points="{{includePoints}}"
+      show-location="{{phoneLocation}}"
+    ></map>
+
+    <!-- 地图控制按钮 -->
+    <view class="map-controls">
+      <view class="control-btn" bindtap="zoomIn">
+        <text class="icon">+</text>
+      </view>
+      <view class="control-btn" bindtap="zoomOut">
+        <text class="icon">-</text>
+      </view>
+      <view class="control-btn location" bindtap="moveToCurrentLocation">
+        <image class="control-icon" src="/images/locate.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 位置信息 -->
+  <view class="location-container">
+    <view class="location-card start" bindtap="chooseStartOnMap">
+      <view class="location-icon start-icon"></view>
+      <view class="location-info">
+        <view class="location-name">{{startLocation.name || '当前位置'}}</view>
+        <view class="location-address">{{startLocation.address || '正在获取位置...'}}</view>
+      </view>
+    </view>
+
+    <view class="location-card end" bindtap="openDestinationModal">
+      <view class="location-icon end-icon"></view>
+      <view class="location-info {{endLocation.latitude ? '' : 'placeholder'}}">
+        <view class="location-name">{{endLocation.name || '选择目的地'}}</view>
+        <view class="location-address">{{endLocation.address || '点击选择返航目的地'}}</view>
+      </view>
+      <view class="location-arrow">
+        <text class="icon">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 路线信息和操作 -->
+  <view class="route-info-container" wx:if="{{hasRoute}}">
+    <view class="route-info">
+      <view class="info-item">
+        <view class="info-label">总距离</view>
+        <view class="info-value">{{routeDistance}}公里</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">预计时间</view>
+        <view class="info-value">{{routeDuration}}分钟</view>
+      </view>
+    </view>
+    <view class="route-actions">
+      <button class="action-btn clear" bindtap="clearRoute">清除路线</button>
+      <button wx:if="{{phoneLocation}}" class="action-btn navigate" bindtap="toggleNavigation">
+        {{isNavigating ? '停止跟随' : '跟随手机位置'}}
+      </button>
+      <button class="action-btn navigate" bindtap="openExternalNav">打开地图</button>
+
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions" wx:if="{{!hasRoute}}">
+    <view class="action-item" bindtap="openDestinationModal">
+      <image class="action-icon" src="/images/search.png"></image>
+      <view class="action-text">搜索目的地</view>
+    </view>
+    <view class="action-item" bindtap="autoReturnHome">
+      <image class="action-icon" src="/images/home.png"></image>
+      <view class="action-text">一键返航</view>
+    </view>
+    <view class="action-item" bindtap="saveCurrentLocation">
+      <image class="action-icon" src="/images/location.png"></image>
+      <view class="action-text">保存当前位置</view>
+    </view>
+  </view>
+
+  <!-- 目的地选择弹窗 -->
+  <view class="destination-modal" wx:if="{{showDestinationModal}}">
+    <view class="modal-mask" bindtap="closeDestinationModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">选择返航目的地</text>
+        <view class="close-btn" bindtap="closeDestinationModal">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="destination-option" bindtap="chooseOnMap">
+          <view class="option-icon map-pin-icon"></view>
+          <view class="option-text">在地图上选择位置</view>
+        </view>
+        <view class="recent-destinations">
+          <view class="section-title">保存的位置</view>
+          <view class="destination-list">
+            <view wx:if="{{recentDestinations.length === 0}}" class="empty-tip">暂无保存的位置</view>
+            <view
+              wx:for="{{recentDestinations}}"
+              wx:key="index"
+              class="destination-item"
+              bindtap="chooseRecentDestination"
+              data-index="{{index}}"
+            >
+              <view class="item-name">{{item.name}}</view>
+              <view class="item-address">{{item.address}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存位置弹窗 -->
+  <view class="save-location-modal" wx:if="{{showSaveLocationModal}}">
+    <view class="modal-mask" bindtap="closeSaveLocationModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">保存当前位置</text>
+        <view class="close-btn" bindtap="closeSaveLocationModal">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="input-group">
+          <view class="input-label">位置名称</view>
+          <input class="input-control" placeholder="例如：家、医院、商场等" value="{{newLocationName}}" bindinput="onLocationNameInput" />
+        </view>
+        <view class="current-address">
+          <view class="address-label">当前地址</view>
+          <view class="address-value">{{startLocation.address}}</view>
+        </view>
+        <button class="save-button" bindtap="confirmSaveLocation">保存位置</button>
+      </view>
+    </view>
+  </view>
+</view>

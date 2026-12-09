@@ -1,0 +1,176 @@
+/**battery.wxss**/
+.container {
+  padding: 30rpx;
+  background-color: #f6f6f6;
+  min-height: 100vh;
+}
+
+.battery-status-card,
+.options-card,
+.actions-card,
+.tips-card {
+  margin-bottom: 30rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 电池状态卡片 */
+.battery-status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.battery-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.battery-percentage {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #07c160;
+}
+
+.battery-progress {
+  margin-bottom: 30rpx;
+}
+
+.battery-details {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 选项卡片 */
+.options-header {
+  margin-bottom: 20rpx;
+}
+
+.options-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.option-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.option-item:last-child {
+  border-bottom: none;
+}
+
+.option-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 5rpx;
+}
+
+.threshold-slider {
+  width: 300rpx;
+}
+
+/* 操作按钮区 */
+.actions-card {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f9f9f9;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  width: 30%;
+  transition: all 0.3s ease;
+}
+
+.action-button:active {
+  background-color: #eee;
+}
+
+.action-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-button text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 提示卡片 */
+.tips-header {
+  margin-bottom: 20rpx;
+}
+
+.tips-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.tip-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background-color: #0078D7;
+  margin-right: 15rpx;
+}
+
+.tip-item text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
